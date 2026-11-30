@@ -70,6 +70,7 @@ in
         updatetime = 250;
         showmode = false;
         foldlevelstart = 99;
+        exrc = true;
       };
 
       clipboard = {

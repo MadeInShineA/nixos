@@ -54,25 +54,12 @@ in
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;
 
-      # Disable touchscreen (ELAN9008) only
-      systemd.services.disable-touchscreen =
-        let
-          unbindScript = pkgs.writeShellScript "unbind-touchscreen" ''
-            cd /sys/bus/hid/drivers/hid-multitouch
-            for dev in 0018:04F3:2E36.*; do
-              [ -e "$dev" ] && echo "$dev" > unbind || true
-            done
-          '';
-        in
-        {
-          description = "Disable touchscreen by unbinding from hid-multitouch";
-          wantedBy = [ "multi-user.target" ];
-          serviceConfig = {
-            Type = "oneshot";
-            ExecStart = "${unbindScript}";
-            RemainAfterExit = true;
-          };
-        };
+      # Ignore finger touch on the touchscreen (ELAN9008) but keep the pen.
+      # Both share one digitizer, so unbinding the driver would kill the pen too;
+      # instead libinput ignores only the touch device (the pen is "... Stylus").
+      services.udev.extraRules = ''
+        SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ELAN9008:00 04F3:2E36", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+      '';
 
       system.stateVersion = "25.11";
     };
