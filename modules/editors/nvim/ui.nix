@@ -5,7 +5,12 @@
       enable = true;
       settings = {
         flavour = "mocha";
-        transparent_background = true;
+        color_overrides.mocha = {
+          base = "#000000";
+          mantle = "#000000";
+          crust = "#000000";
+        };
+        transparent_background = false;
       };
     };
 
