@@ -37,7 +37,6 @@ in
       imports = [ inputs.slippi.homeManagerModules.default ];
 
       home.packages = with pkgs; [
-        prismlauncher
         horizon-launcher
         ares
         # Force XWayland: native Wayland at fractional scale (1.75) renders off-centre
