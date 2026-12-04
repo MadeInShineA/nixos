@@ -33,6 +33,7 @@ in
           ExtensionSettings = {
             "uBlock0@raymondhill.net" = amo "ublock-origin";
             "{446900e4-71c2-419f-a6a7-df9c091e268b}" = amo "bitwarden-password-manager";
+            "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = amo "vimium-ff";
             # Catppuccin theme
             "{f5525f34-4102-4f6e-8478-3cf23cfeff7a}" = {
               installation_mode = "normal_installed";
