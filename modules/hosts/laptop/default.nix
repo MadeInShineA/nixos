@@ -57,9 +57,9 @@ in
       # Ignore finger touch on the touchscreen (ELAN9008) but keep the pen.
       # Both share one digitizer, so unbinding the driver would kill the pen too;
       # instead libinput ignores only the touch device (the pen is "... Stylus").
-      services.udev.extraRules = ''
-        SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ELAN9008:00 04F3:2E36", ENV{LIBINPUT_IGNORE_DEVICE}="1"
-      '';
+      # services.udev.extraRules = ''
+      #SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ELAN9008:00 04F3:2E36", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+      #'';
 
       system.stateVersion = "25.11";
     };

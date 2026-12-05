@@ -50,6 +50,8 @@ x-scheme-handler/mid=userapp-Thunderbird-1PFHZ3.desktop
 message/rfc822=userapp-Thunderbird-1PFHZ3.desktop
 x-scheme-handler/net.thunderbird=userapp-Thunderbird-VF7HZ3.desktop
 x-scheme-handler/discord-1549608280949792790=discord-1549608280949792790.desktop
+x-scheme-handler/brawlonline=net.brawlonline.launcher-links.desktop
+x-scheme-handler/web+msteams=teams-for-linux.desktop
 
 [Added Associations]
 x-scheme-handler/tg=org.telegram.desktop.desktop;
@@ -69,3 +71,4 @@ x-scheme-handler/mailto=userapp-Thunderbird-1PFHZ3.desktop;userapp-Thunderbird-1
 x-scheme-handler/mid=userapp-Thunderbird-1PFHZ3.desktop;userapp-Thunderbird-1JXMY3.desktop;
 message/rfc822=userapp-Thunderbird-1JXMY3.desktop;userapp-Thunderbird-1PFHZ3.desktop;
 x-scheme-handler/net.thunderbird=userapp-Thunderbird-VF7HZ3.desktop;userapp-Thunderbird-I7COY3.desktop;
+x-scheme-handler/web+msteams=teams-for-linux.desktop;
