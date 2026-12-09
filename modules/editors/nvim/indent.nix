@@ -7,7 +7,6 @@
       tabstop = 4;
     };
 
-    # 2-space languages (C++ same as zed; nix to match nixfmt)
     autoCmd = [
       {
         event = "FileType";
@@ -16,6 +15,7 @@
           "c"
           "cuda"
           "nix"
+          "gleam"
         ];
         callback.__raw = ''
           function()

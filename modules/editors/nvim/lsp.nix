@@ -24,6 +24,10 @@ let
     "basedpyright" # python (types)
     "lua_ls" # lua
     "marksman" # markdown
+    "html" # html (vscode-langservers-extracted)
+    "cssls" # css (vscode-langservers-extracted)
+    "jsonls" # json (vscode-langservers-extracted)
+    "eslint" # js/ts lint (vscode-langservers-extracted)
   ];
 in
 {

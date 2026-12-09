@@ -7,7 +7,9 @@
       plugins.conform-nvim = {
         enable = true;
         settings = {
-          formatters_by_ft.nix = [ "nixfmt" ];
+          formatters_by_ft = {
+            nix = [ "nixfmt" ];
+          };
           format_on_save.__raw = ''
             function(bufnr)
               if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
