@@ -53,6 +53,7 @@ in
       nvim
       zed
       vscodium
+      jujutsu
 
       # Apps
       communication
