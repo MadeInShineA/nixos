@@ -10,7 +10,18 @@ enable_sounds = true
 [bar.default]
 capsule_group = []
 center = [ "weather", "clock", "widget", "media", "pulse" ]
-end = [ "notifications", "recorder", "tray", "network", "bluetooth", "volume", "battery", "caffeine", "control-center" ]
+end = [
+    "notifications",
+    "mirror",
+    "recorder",
+    "tray",
+    "network",
+    "bluetooth",
+    "volume",
+    "battery",
+    "caffeine",
+    "control-center"
+]
 font_family = "JetBrainsMono Nerd Font"
 layer = "top"
 margin_ends = 0
@@ -82,11 +93,11 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1", 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 1920.0
-    cy = 1796.0
+    cx = 960.0
+    cy = 898.0
     output = "HDMI-A-1"
-    placement_height = 2160.0
-    placement_width = 3840.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
@@ -164,7 +175,7 @@ panel_open_near_click = true
 use-bundled-alarm-sound = true
 
 [plugins]
-enabled = [ "thepunkoff/pomodoro", "noctalia/screen_recorder" ]
+enabled = [ "thepunkoff/pomodoro", "noctalia/screen_recorder", "elijaharch/wl-screen-mirror" ]
 
 [shell]
 panel_anchor_bar = "default"
@@ -249,6 +260,9 @@ hide_artist = true
 hide_when_no_media = true
 max_length = 200
 title_scroll = "on_hover"
+
+[widget.mirror]
+type = "elijaharch/wl-screen-mirror:mirror"
 
 [widget.network]
 show_label = false
