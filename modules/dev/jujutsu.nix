@@ -1,9 +1,5 @@
 {
-  flake.modules.homeManager.jujutsu =
-    { pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        jujutsu
-      ];
-    };
+  flake.modules.homeManager.jujutsu = {
+    programs.jujutsu.enable = true;
+  };
 }

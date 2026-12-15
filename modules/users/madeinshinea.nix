@@ -69,10 +69,15 @@ in
   };
 
   # Who I am, for tools that need it (also used by the standalone `git` package)
-  flake.modules.homeManager.madeinshinea-identity = {
-    programs.git.settings.user = {
-      name = "Olivier Amacker";
-      email = "olivier.amacker@netplus.ch";
+  flake.modules.homeManager.madeinshinea-identity =
+    let
+      user = {
+        name = "Olivier Amacker";
+        email = "olivier.amacker@netplus.ch";
+      };
+    in
+    {
+      programs.git.settings.user = user;
+      programs.jujutsu.settings.user = user;
     };
-  };
 }

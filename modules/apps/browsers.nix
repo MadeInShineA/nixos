@@ -50,6 +50,7 @@ in
             "https://teams.microsoft.com"
             "https://youtube.com"
             "https://twitch.com"
+            "https://tangled.org"
           ];
         };
 
