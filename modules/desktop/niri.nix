@@ -44,8 +44,10 @@ in
         recursive = true;
       };
 
-      # Wayland clipboard: CLI tools + keep the clipboard after the source app closes
-      home.packages = [ pkgs.wl-clipboard ];
+      home.packages = [
+        pkgs.wl-clipboard
+        pkgs.wl-mirror
+      ];
       services.wl-clip-persist.enable = true;
     };
 }
