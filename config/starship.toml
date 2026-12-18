@@ -9,6 +9,9 @@ $directory\
 [](bg:yellow fg:peach)\
 $git_branch\
 $git_status\
+$jj_bookmark\
+$jj_change\
+$jj_status\
 [](fg:yellow bg:green)\
 $c\
 $rust\
@@ -85,6 +88,20 @@ format = '[[ $symbol $branch ](fg:crust bg:yellow)]($style)'
 [git_status]
 style = "bg:yellow"
 format = '[[($all_status$ahead_behind )](fg:crust bg:yellow)]($style)'
+
+[jj_bookmark]
+symbol = ""
+style = "bg:yellow"
+format = '[[ $symbol $bookmark](fg:crust bg:yellow)]($style)'
+
+[jj_change]
+format = '[ $change ](bg:yellow)'
+prefix_style = "fg:crust bg:yellow bold"
+suffix_style = "fg:surface2 bg:yellow"
+
+[jj_status]
+style = "bg:yellow"
+format = '[[($all )](fg:crust bg:yellow)]($style)'
 
 [nodejs]
 symbol = ""
