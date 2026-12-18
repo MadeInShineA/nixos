@@ -54,6 +54,7 @@ in
       zed
       vscodium
       jujutsu
+      gitbutler
 
       # Apps
       communication
