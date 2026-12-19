@@ -52,7 +52,6 @@ in
       uv
       nvim
       zed
-      vscodium
       jujutsu
       gitbutler
 

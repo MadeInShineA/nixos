@@ -92,7 +92,7 @@ in
           pkgs.symlinkJoin {
             name = "${exe}-configured";
             paths = [ package ];
-            nativeBuildInputs = [ pkgs.makeWrapper ];
+            nativeBuildInputs = with pkgs; [ makeWrapper ];
             postBuild = "wrapProgram $out/bin/${exe} ${lib.escapeShellArgs wrapperArgs}";
             meta = removeAttrs package.meta [ "outputsToInstall" ] // {
               mainProgram = exe;

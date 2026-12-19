@@ -30,6 +30,6 @@ in
     { pkgs, ... }:
     {
       programs.git.enable = true;
-      home.packages = [ pkgs.gh ];
+      home.packages = with pkgs; [ gh ];
     };
 }

@@ -1,4 +1,4 @@
-# Language servers. They are NOT installed here: they come from project
+# Language servers. Apart from nixd they are NOT installed here: they come from project
 # flakes (direnv), and a server is only enabled when its binary is on PATH.
 { lib, ... }:
 let
@@ -29,13 +29,28 @@ let
     "jsonls" # json (vscode-langservers-extracted)
     "eslint" # js/ts lint (vscode-langservers-extracted)
   ];
+
+  # Completion of packages and NixOS / home-manager options, taken from this
+  # config's flake (the checkout in ~/nixos)
+  flake = ''(builtins.getFlake "/home/madeinshinea/nixos")'';
+  nixdSettings = {
+    formatting.command = [ "nixfmt" ];
+    nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
+    options = {
+      nixos.expr = "${flake}.nixosConfigurations.laptop.options";
+      home-manager.expr = "${flake}.nixosConfigurations.laptop.options.home-manager.users.type.getSubOptions [ ]";
+    };
+  };
 in
 {
   flake.modules.nixvim.nvim =
-    { lib, ... }:
+    { lib, pkgs, ... }:
     {
       # Default server configs (cmd, filetypes, root markers)
       plugins.lspconfig.enable = true;
+
+      # nixd is bundled (the others come from project flakes); anything already on PATH wins
+      extraPackagesAfter = with pkgs; [ nixd ];
 
       lsp = {
         inlayHints.enable = true;
@@ -50,7 +65,7 @@ in
             }))
             {
               rust_analyzer.config.settings.rust-analyzer.check.command = "clippy";
-              nixd.config.settings.nixd.formatting.command = [ "nixfmt" ];
+              nixd.config.settings.nixd = nixdSettings;
             };
 
         # Also built in (Neovim 0.11+): grn rename, gra code action,

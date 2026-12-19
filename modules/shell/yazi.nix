@@ -9,16 +9,18 @@ let
     let
       # nixpkgs' yazi already bundles fd, ripgrep, 7zz, ffmpeg, zoxide, ...
       yazi = pkgs.yazi.override {
-        extraPackages = [
-          pkgs.git # git.yazi plugin
-        ]
-        ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.wl-clipboard; # wl-clipboard.yazi plugin
+        extraPackages =
+          with pkgs;
+          [
+            git # git.yazi plugin
+          ]
+          ++ lib.optional stdenv.hostPlatform.isLinux wl-clipboard; # wl-clipboard.yazi plugin
       };
     in
     pkgs.symlinkJoin {
       name = "yazi";
       paths = [ yazi ];
-      nativeBuildInputs = [ pkgs.makeWrapper ];
+      nativeBuildInputs = with pkgs; [ makeWrapper ];
       # POSIX shell for yazi's `shell` commands (e.g. extraction), whatever the login shell
       postBuild = "wrapProgram $out/bin/yazi --set SHELL ${pkgs.lib.getExe pkgs.bash}";
       meta.mainProgram = "yazi";

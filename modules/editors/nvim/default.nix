@@ -6,7 +6,7 @@
 # and keymaps) to the `flake.modules.nixvim.nvim` module. Deleting a file
 # removes the feature completely.
 #
-# Language servers are NOT bundled: they are expected to come from project
+# Language servers (except nixd) are NOT bundled: they are expected to come from project
 # flakes (direnv); a server is only enabled when its binary is on PATH.
 { inputs, config, ... }:
 let

@@ -6,6 +6,6 @@
       services.pipewire.pulse.enable = true;
 
       # Volume control from the command line / keybinds
-      environment.systemPackages = [ pkgs.pamixer ];
+      environment.systemPackages = with pkgs; [ pamixer ];
     };
 }

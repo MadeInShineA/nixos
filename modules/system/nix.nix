@@ -19,6 +19,6 @@
       nixpkgs.config.allowUnfree = true;
 
       # Needed by flakes
-      environment.systemPackages = [ pkgs.git ];
+      environment.systemPackages = with pkgs; [ git ];
     };
 }

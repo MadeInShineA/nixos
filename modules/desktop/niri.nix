@@ -28,7 +28,7 @@ in
       programs.niri.enable = true;
 
       # For niri xwayland integration
-      environment.systemPackages = [ pkgs.xwayland-satellite ];
+      environment.systemPackages = with pkgs; [ xwayland-satellite ];
 
       # Java/Swing apps (e.g. TurboVNC viewer) render blank under niri's xwayland-satellite
       environment.sessionVariables._JAVA_AWT_WM_NONREPARENTING = "1";
@@ -44,9 +44,9 @@ in
         recursive = true;
       };
 
-      home.packages = [
-        pkgs.wl-clipboard
-        pkgs.wl-mirror
+      home.packages = with pkgs; [
+        wl-clipboard
+        wl-mirror
       ];
       services.wl-clip-persist.enable = true;
     };

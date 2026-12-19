@@ -36,6 +36,6 @@
       };
 
       # Used by conform and nixd (anything already on PATH wins)
-      extraPackagesAfter = [ pkgs.nixfmt ];
+      extraPackagesAfter = with pkgs; [ nixfmt ];
     };
 }

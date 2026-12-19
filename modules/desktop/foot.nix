@@ -24,7 +24,7 @@ in
     { pkgs, ... }:
     {
       imports = [ nixos.home-manager ];
-      environment.systemPackages = [ pkgs.foot ];
+      environment.systemPackages = with pkgs; [ foot ];
       home-manager.sharedModules = [ homeManager.foot ];
     };
 

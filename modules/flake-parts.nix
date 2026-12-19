@@ -15,11 +15,14 @@
 
   # nixpkgs used by `packages` (same unfree policy as the hosts)
   perSystem =
-    { system, ... }:
+    { system, pkgs, ... }:
     {
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
       };
+
+      # `nix fmt` formats the whole tree
+      formatter = pkgs.nixfmt-tree;
     };
 }

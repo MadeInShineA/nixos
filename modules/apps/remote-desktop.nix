@@ -3,6 +3,6 @@
   flake.modules.homeManager.remote-desktop =
     { pkgs, ... }:
     {
-      home.packages = [ pkgs.turbovnc ];
+      home.packages = with pkgs; [ turbovnc ];
     };
 }

@@ -23,8 +23,8 @@ in
       hardware.steam-hardware.enable = true;
 
       # Dolphin emulator + GameCube adapter (udev rules, overclocked adapter driver)
-      environment.systemPackages = [ pkgs.dolphin-emu ];
-      services.udev.packages = [ pkgs.dolphin-emu ];
+      environment.systemPackages = with pkgs; [ dolphin-emu ];
+      services.udev.packages = with pkgs; [ dolphin-emu ];
       boot.extraModulePackages = [ config.boot.kernelPackages.gcadapter-oc-kmod ];
       boot.kernelModules = [ "gcadapter_oc" ];
 

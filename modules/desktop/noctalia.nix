@@ -39,6 +39,6 @@ in
       xdg.stateFile.noctalia.source = config.dotfiles.link "noctalia";
 
       # For screen recording region selection
-      home.packages = [ pkgs.slurp ];
+      home.packages = with pkgs; [ slurp ];
     };
 }

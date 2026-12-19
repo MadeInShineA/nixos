@@ -38,7 +38,7 @@
       networking.firewall.trustedInterfaces = [ "virbr0" ];
 
       # Whonix 18 Gateway uses passt (user-mode networking)
-      systemd.services.libvirtd.path = [ pkgs.passt ];
+      systemd.services.libvirtd.path = with pkgs; [ passt ];
     };
 
 }

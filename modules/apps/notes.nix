@@ -3,6 +3,6 @@
   flake.modules.homeManager.notes =
     { pkgs, ... }:
     {
-      home.packages = [ pkgs.remnote ];
+      home.packages = with pkgs; [ remnote ];
     };
 }

@@ -33,6 +33,6 @@
       };
 
       # Brightness control from the command line / keybinds
-      environment.systemPackages = [ pkgs.brightnessctl ];
+      environment.systemPackages = with pkgs; [ brightnessctl ];
     };
 }

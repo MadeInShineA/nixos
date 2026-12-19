@@ -54,9 +54,9 @@
       };
 
       # Used by live_grep and find_files (anything already on PATH wins)
-      extraPackagesAfter = [
-        pkgs.ripgrep
-        pkgs.fd
+      extraPackagesAfter = with pkgs; [
+        ripgrep
+        fd
       ];
     };
 }
