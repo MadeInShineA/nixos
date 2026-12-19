@@ -4,10 +4,10 @@
     {
       home.packages = with pkgs; [
         gitbutler
-        # Workaround: nixpkgs' cargo setup hook now forces system libraries
-        # (AWS_LC_SYS_USE_SYSTEM, LIBGIT2_NO_VENDOR, ...), which breaks `but`
-        # (no system AWS-LC, GitButler's own libgit2 fork, oniguruma, link error).
-        # Drop this once the nixpkgs package handles it.
+        # Workaround: nixpkgs' cargo setup hook now forces system libraries,
+        # which breaks `but`: git2's `unstable-sha256` feature needs a SHA-256
+        # (experimental) libgit2 that nixpkgs doesn't build, and aws-lc-sys and
+        # onig_sys find no system AWS-LC / oniguruma. Drop once nixpkgs fixes it.
         (but.overrideAttrs { dontCargoUseSystemLibs = true; })
       ];
     };
