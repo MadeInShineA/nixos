@@ -1,10 +1,8 @@
-# No keyring daemon (gnome-keyring), even if another module enables it
+# Secret Service (gnome-keyring), unlocked by the TTY login password via PAM,
+# so apps like GitButler can store tokens without a prompt
 {
-  flake.modules.nixos.no-keyring =
-    { lib, ... }:
-    {
-      services.gnome.gnome-keyring.enable = false;
-      security.pam.services.login.enableGnomeKeyring = lib.mkForce false;
-      security.pam.services.cosmic-greeter.enableGnomeKeyring = lib.mkForce false;
-    };
+  flake.modules.nixos.keyring = {
+    services.gnome.gnome-keyring.enable = true;
+    security.pam.services.login.enableGnomeKeyring = true;
+  };
 }

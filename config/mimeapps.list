@@ -52,6 +52,7 @@ x-scheme-handler/net.thunderbird=userapp-Thunderbird-VF7HZ3.desktop
 x-scheme-handler/discord-1549608280949792790=discord-1549608280949792790.desktop
 x-scheme-handler/brawlonline=net.brawlonline.launcher-links.desktop
 x-scheme-handler/web+msteams=teams-for-linux.desktop
+x-scheme-handler/meleeunlocked=MeleeUnlocked.desktop
 
 [Added Associations]
 x-scheme-handler/tg=org.telegram.desktop.desktop;

@@ -28,7 +28,7 @@ in
         virtualisation
         appimage
         fonts
-        no-keyring
+        keyring
 
         # Desktop
         niri
