@@ -32,9 +32,15 @@ in
     };
 
   flake.modules.homeManager.gaming =
-    { pkgs, ... }:
+    { pkgs, config, ... }:
     {
       imports = [ inputs.slippi.homeManagerModules.default ];
+
+      # Nix-managed values override the launcher UI on every activation
+      slippi-launcher = {
+        isoPath = "${config.home.homeDirectory}/Gaming/iso/Super Smash Bros. Melee (USA) (En,Ja) (v1.02).iso";
+        useMonthlySubfolders = true;
+      };
 
       home.packages = with pkgs; [
         horizon-launcher
