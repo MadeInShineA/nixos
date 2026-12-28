@@ -29,6 +29,7 @@ in
         appimage
         fonts
         keyring
+        hyphanet
 
         # Desktop
         niri
