@@ -51,6 +51,9 @@ in
             "https://youtube.com"
             "https://twitch.com"
             "https://tangled.org"
+            "http://127.0.0.1:7509"
+            "http://127.0.0.1:8888"
+            "http://127.0.0.1:3000"
           ];
         };
 
