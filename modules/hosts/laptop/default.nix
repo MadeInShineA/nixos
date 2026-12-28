@@ -62,6 +62,6 @@ in
          SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ELAN9008:00 04F3:2E36", ENV{LIBINPUT_IGNORE_DEVICE}="1"
         #'';
 
-      system.stateVersion = "25.11";
+      system.stateVersion = "26.11";
     };
 }

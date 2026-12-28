@@ -22,9 +22,10 @@
       services.hyphanet = {
         enable = true;
       };
+
       # Don't start at boot (start manually with `sudo systemctl start hyphanet`).
       # systemd.services.hyphanet.wantedBy = lib.mkForce [ ];
 
-      users.users.freenet.isSystemUser = true;
+      users.users.hyphanet.isSystemUser = true;
     };
 }

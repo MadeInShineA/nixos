@@ -26,7 +26,7 @@ in
                 dotfiles.mutable = false;
                 home.username = "nix-run";
                 home.homeDirectory = "/home/nix-run";
-                home.stateVersion = "25.11";
+                home.stateVersion = "26.11";
               }
             ]
             ++ modules;

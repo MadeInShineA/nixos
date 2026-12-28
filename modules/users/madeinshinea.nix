@@ -65,7 +65,7 @@ in
 
     home.username = "madeinshinea";
     home.homeDirectory = "/home/madeinshinea";
-    home.stateVersion = "25.11";
+    home.stateVersion = "26.11";
   };
 
   # Who I am, for tools that need it (also used by the standalone `git` package)
