@@ -49,6 +49,12 @@
       url = "github:lytedev/slippi-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Freenet (the new Rust one, not Hyphanet). Pinned to a release tag: the node
+    # updates itself at runtime, the tag only sets the module and the first build.
+    freenet = {
+      url = "github:freenet/freenet-core/v1.0.0";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

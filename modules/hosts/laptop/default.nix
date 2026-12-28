@@ -30,6 +30,7 @@ in
         fonts
         keyring
         hyphanet
+        freenet
 
         # Desktop
         niri
