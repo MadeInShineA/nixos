@@ -3,12 +3,11 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        gitbutler
-        # Workaround: nixpkgs' cargo setup hook now forces system libraries,
-        # which breaks `but`: git2's `unstable-sha256` feature needs a SHA-256
-        # (experimental) libgit2 that nixpkgs doesn't build, and aws-lc-sys and
-        # onig_sys find no system AWS-LC / oniguruma. Drop once nixpkgs fixes it.
-        (but.overrideAttrs { dontCargoUseSystemLibs = true; })
+        # Workaround: upstream's test snapshots hardcode relative dates
+        # ("26y ago" for fixture commits dated 2000-01-02), which rolled over
+        # to "27y ago" near the end of 2026 and fail dozens of tests. Drop once
+        # nixpkgs bumps `but` to a release with refreshed snapshots.
+        (but.overrideAttrs { doCheck = false; })
       ];
     };
 }
